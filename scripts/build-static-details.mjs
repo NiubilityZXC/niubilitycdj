@@ -124,7 +124,7 @@ const renderPage = (detail) => {
       <section class="detail-hero" aria-labelledby="detail-title">
         <div class="detail-orbit" aria-hidden="true"><span>${detail.number}</span></div>
         <p class="detail-eyebrow">${detail.number} / ${detail.category}</p>
-        <h1 id="detail-title">${escapeHtml(detail.title)}</h1>
+        <h1 id="detail-title">${detail.titleParts?.map((part) => `<span style="display:inline-block">${escapeHtml(part)}</span>`).join("") ?? escapeHtml(detail.title)}</h1>
         <p class="detail-summary">${escapeHtml(detail.summary)}</p>
         <dl class="detail-meta">
           <div><dt>单位 / 课程</dt><dd>${escapeHtml(detail.subtitle)}</dd></div>

@@ -41,6 +41,7 @@ export type DetailEntry = {
   number: string;
   category: "研究经历" | "项目经历" | "工作经历" | "实习经历";
   title: string;
+  titleParts?: string[];
   subtitle: string;
   period: string;
   location: string;
@@ -804,11 +805,50 @@ export const additionalDetails: DetailEntry[] = [
   },
 ];
 
-export const allDetails = [...details, ...additionalDetails];
+const machineLearningEngineer: DetailEntry = {
+  slug: "machine-learning-engineer",
+  number: "13",
+  category: "工作经历",
+  title: "机器学习工程师",
+  titleParts: ["机器学习", "工程师"],
+  subtitle: "上海深度星能科技有限公司",
+  period: "2026 年 11 月至 2027 年 1 月",
+  location: "中国上海",
+  summary:
+    "负责水表 OCR 模型的持续训练与应用集成，构建水务领域 MCP 仓库，设计并搭建全自动开发工具 Circuit 的整体架构。",
+  tags: ["水表 OCR", "数据标注", "持续训练", "自动化部署", "MCP", "Circuit", "多智能体协作"],
+  accent: "yellow",
+  sections: [
+    {
+      title: "水表 OCR 与水务应用",
+      bullets: [
+        "采集并标注水表图像，持续训练水表读数识别模型。",
+        "搭建自动化流水线，串联模型训练、部署和应用集成。",
+        "构建水务领域 MCP 仓库。",
+      ],
+    },
+    {
+      title: "Circuit 全自动开发工具",
+      bullets: [
+        "负责 Circuit 的整体架构设计与搭建，开发并完善核心功能。",
+        "根据需求生成任务依赖图，将互不依赖的开发任务分配给多个智能体并行执行。",
+        "通过事件日志记录任务进度和验证结果，支持在中断后恢复执行。",
+      ],
+    },
+  ],
+};
+
+export const allDetails = [...details, ...additionalDetails, machineLearningEngineer];
 export const detailBySlug = new Map(allDetails.map((detail) => [detail.slug, detail]));
 
 // Keep the original pages' previous/next destinations unchanged as projects grow.
 export function getDetailNeighbors(detail: DetailEntry) {
+  if (detail === machineLearningEngineer) {
+    return {
+      previous: detailBySlug.get("wechat-automation")!,
+      next: detailBySlug.get("ai-enablement-specialist")!,
+    };
+  }
   const group = details.includes(detail) ? details : additionalDetails;
   const index = group.indexOf(detail);
   return {

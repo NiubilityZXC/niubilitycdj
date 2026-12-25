@@ -65,7 +65,11 @@ export default async function DetailPage({ params }: DetailPageProps) {
         <p className="detail-eyebrow">
           {detail.number} / {detail.category}
         </p>
-        <h1 id="detail-title">{detail.title}</h1>
+        <h1 id="detail-title">
+          {detail.titleParts?.map((part) => (
+            <span key={part} style={{ display: "inline-block" }}>{part}</span>
+          )) ?? detail.title}
+        </h1>
         <p className="detail-summary">{detail.summary}</p>
         <dl className="detail-meta">
           <div>
